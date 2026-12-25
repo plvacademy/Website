@@ -1,13 +1,13 @@
 /**
  * PLV — single coach page (coach.html?c=ID). Reads the same CONFIG.COACHES_PAGE data as the roster.
  */
-import { initI18n, t, onLangChange, applyTranslations } from './i18n.js?v=51';
-import { initHeader } from './components/header.js?v=51';
-import { initChatbot } from './components/chatbot.js?v=51';
-import { setupSiteLinks } from './components/siteLinks.js?v=51';
-import { initAmbient } from './components/ambient.js?v=51';
-import { coaches, loadCoaches, loadError, fromSheet, view, num, portraitHTML, fillList, setMeta, profileUrl, photoHTML } from './components/coachView.js?v=51';
-import { definePage } from './components/lifecycle.js?v=51';
+import { initI18n, t, onLangChange, applyTranslations } from './i18n.js?v=52';
+import { initHeader } from './components/header.js?v=52';
+import { initChatbot } from './components/chatbot.js?v=52';
+import { setupSiteLinks } from './components/siteLinks.js?v=52';
+import { initAmbient } from './components/ambient.js?v=52';
+import { coaches, loadCoaches, loadError, fromSheet, view, num, portraitHTML, fillList, setMeta, profileUrl, photoHTML } from './components/coachView.js?v=52';
+import { definePage } from './components/lifecycle.js?v=52';
 
 /** Runs once per visit to this page; `signal` is aborted when the visitor leaves it. */
 export default function page(signal) {

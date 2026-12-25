@@ -4,13 +4,13 @@
  * category (training | matches | events | team | campus). Filters, the masonry layout and the photo viewer all work on that list.
  * With no photos yet, clearly-marked empty slots show the layout (never presented as real events).
  */
-import { CONFIG } from './config.js?v=51';
-import { initI18n, t, esc, pick, isRtl, onLangChange, applyTranslations } from './i18n.js?v=51';
-import { initHeader } from './components/header.js?v=51';
-import { initChatbot } from './components/chatbot.js?v=51';
-import { setupSiteLinks } from './components/siteLinks.js?v=51';
-import { fetchContent } from './services/contentService.js?v=51';
-import { definePage } from './components/lifecycle.js?v=51';
+import { CONFIG } from './config.js?v=52';
+import { initI18n, t, esc, pick, isRtl, onLangChange, applyTranslations } from './i18n.js?v=52';
+import { initHeader } from './components/header.js?v=52';
+import { initChatbot } from './components/chatbot.js?v=52';
+import { setupSiteLinks } from './components/siteLinks.js?v=52';
+import { fetchContent } from './services/contentService.js?v=52';
+import { definePage } from './components/lifecycle.js?v=52';
 
 /** Runs once per visit to this page; `signal` is aborted when the visitor leaves it. */
 export default function page(signal) {

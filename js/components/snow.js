@@ -4,7 +4,7 @@
  * for visitors who ask their device for reduced motion. The canvas lives outside <body>, so it stays while router.js
  * changes the page. Switch the snow off with FEATURES.snow in js/config.js.
  */
-import { CONFIG } from '../config.js?v=51';
+import { CONFIG } from '../config.js?v=52';
 
 async function initSnow() {
   const canvas = document.createElement('canvas');
@@ -15,12 +15,12 @@ async function initSnow() {
 
   let send;
   if (canvas.transferControlToOffscreen && window.Worker) {
-    const worker = new Worker(new URL('./snow-worker.js?v=51', import.meta.url), { type: 'module' });
+    const worker = new Worker(new URL('./snow-worker.js?v=52', import.meta.url), { type: 'module' });
     const off = canvas.transferControlToOffscreen();
     worker.postMessage({ canvas: off }, [off]);
     send = (m) => worker.postMessage(m);
   } else {
-    const { createSnow } = await import('./snow-core.js?v=51');
+    const { createSnow } = await import('./snow-core.js?v=52');
     const snow = createSnow(canvas, (s) => Object.assign(document.createElement('canvas'), { width: s, height: s }));
     send = (m) => { if (m.size) snow.resize(m.size); if ('run' in m) snow.run(m.run); };
   }

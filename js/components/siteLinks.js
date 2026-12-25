@@ -2,10 +2,10 @@
  * PLV — links shared by every page (Home, Programs/Registration):
  * page links from CONFIG.PAGES, Register Now, WhatsApp, social icons, footer contact, year.
  */
-import { CONFIG } from '../config.js?v=51';
-import { el, icon } from './contentSection.js?v=51';
-import { applyTranslations } from '../i18n.js?v=51';
-import { navigate, pageReady } from './router.js?v=51';
+import { CONFIG } from '../config.js?v=52';
+import { el, icon } from './contentSection.js?v=52';
+import { applyTranslations } from '../i18n.js?v=52';
+import { navigate, pageReady } from './router.js?v=52';
 
 /** WhatsApp buttons and social icons. Runs at start and again if the Contact tab of the sheet changes a value. */
 function renderContact() {

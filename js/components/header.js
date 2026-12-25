@@ -1,8 +1,8 @@
 /**
  * PLV — header behaviour: mobile menu, language switch, scroll state, active link.
  */
-import { setLang } from '../i18n.js?v=51';
-import { pageSignal } from './lifecycle.js?v=51';
+import { setLang } from '../i18n.js?v=52';
+import { pageSignal } from './lifecycle.js?v=52';
 
 export function initHeader() {
   const signal = pageSignal();

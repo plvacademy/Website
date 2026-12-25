@@ -3,8 +3,8 @@
  * The next page's HTML is fetched, its <body> takes the place of the current one and its script runs. The address bar,
  * Back / Forward, page title and scroll position work as usual. Anything unexpected falls back to a normal page load.
  */
-import { applyTranslations } from '../i18n.js?v=51';
-import { endPage, pageSignal } from './lifecycle.js?v=51';
+import { applyTranslations } from '../i18n.js?v=52';
+import { endPage, pageSignal } from './lifecycle.js?v=52';
 
 const PAGES = /\/(?:(?:index|programs|coaches|coach|gallery|feedback)\.html)?$/;
 const BASE = new URL('../../', import.meta.url).pathname;

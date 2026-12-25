@@ -87,7 +87,7 @@
 /* ---------------- Phones and tablets: polish ---------------- */
 /* The menu hangs from the header itself, so no strip of the page shows between them after scrolling. */
 @media (max-width: 1024px) {
-  .site-nav { position: absolute; top: 100%; bottom: auto; height: calc(100vh - var(--header-h)); height: calc(100dvh - var(--header-h)); padding-bottom: 6rem; overscroll-behavior: contain; }
+  .site-nav { position: absolute; top: 100%; bottom: auto; height: calc(100vh - var(--header-h) + 2px); height: calc(100dvh - var(--header-h) + 2px); padding-bottom: 6rem; overscroll-behavior: contain; }
   .lang-switch button { min-width: 44px; min-height: 44px; }
 }
 @media (max-width: 600px) {
@@ -100,3 +100,6 @@
   .footer-nav a { display: inline-flex; align-items: center; min-height: 44px; }
   .socials a { width: 44px; height: 44px; }
 }
+
+/* Open mobile menu: the snow falls over it too (normally it stays under the header). It never takes taps. */
+html:has(body.nav-open) #snow { z-index: 101 !important; }

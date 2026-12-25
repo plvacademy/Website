@@ -3,7 +3,7 @@
  * The court turns slowly; a ball is played three touches per side: first touch to the setter, the setter sets
  * the outside hitters, middle or opposite, the third touch crosses the net. Illustration only, no match data.
  */
-import { onPageEnd } from './lifecycle.js?v=51';
+import { onPageEnd } from './lifecycle.js?v=52';
 
 const RX = 64;
 

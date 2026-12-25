@@ -9,12 +9,12 @@
  *   data-i18n-title="key"    -> title
  * Data items may carry Arabic text in "<field>_ar" (e.g. title_ar).
  */
-import { onPageEnd } from './components/lifecycle.js?v=51';
-import { loadTexts, loadMenu, loadLogo, loadContact } from './services/contentService.js?v=51';
-import { applyMenu, applyRememberedMenu } from './services/siteMenu.js?v=51';
-import { applyContact } from './services/contact.js?v=51';
-import { applyLogo } from './services/siteLogo.js?v=51';
-import { CONFIG } from './config.js?v=51';
+import { onPageEnd } from './components/lifecycle.js?v=52';
+import { loadTexts, loadMenu, loadLogo, loadContact } from './services/contentService.js?v=52';
+import { applyMenu, applyRememberedMenu } from './services/siteMenu.js?v=52';
+import { applyContact } from './services/contact.js?v=52';
+import { applyLogo } from './services/siteLogo.js?v=52';
+import { CONFIG } from './config.js?v=52';
 
 const STORAGE_KEY = 'plv-lang';
 const SUPPORTED = ['en', 'ar'];

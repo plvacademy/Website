@@ -2,16 +2,16 @@
  * PLV — Home Page entry point.
  * Wires i18n, header, dynamic sections (each independent), chatbot and small UI bits.
  */
-import { CONFIG } from './config.js?v=51';
-import { initI18n, t, pick, onLangChange, applyTranslations } from './i18n.js?v=51';
-import { initHeader } from './components/header.js?v=51';
-import { initChatbot } from './components/chatbot.js?v=51';
-import { createGalleryCarousel } from './components/gallery.js?v=51';
-import { createSection, el, icon, imageEl, pageLink } from './components/contentSection.js?v=51';
-import { setupSiteLinks } from './components/siteLinks.js?v=51';
-import { renderReviewCard } from './components/reviewCard.js?v=51';
-import { navigate } from './components/router.js?v=51';
-import { definePage } from './components/lifecycle.js?v=51';
+import { CONFIG } from './config.js?v=52';
+import { initI18n, t, pick, onLangChange, applyTranslations } from './i18n.js?v=52';
+import { initHeader } from './components/header.js?v=52';
+import { initChatbot } from './components/chatbot.js?v=52';
+import { createGalleryCarousel } from './components/gallery.js?v=52';
+import { createSection, el, icon, imageEl, pageLink } from './components/contentSection.js?v=52';
+import { setupSiteLinks } from './components/siteLinks.js?v=52';
+import { renderReviewCard } from './components/reviewCard.js?v=52';
+import { navigate } from './components/router.js?v=52';
+import { definePage } from './components/lifecycle.js?v=52';
 
 /** Runs once per visit to this page; `signal` is aborted when the visitor leaves it. */
 export default function page(signal) {

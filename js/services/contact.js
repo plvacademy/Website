@@ -3,7 +3,7 @@
  * The values in config.js are the defaults. A row replaces one value; an EMPTY value hides that link.
  * Everything is re-checked here (the sheet is not trusted): digits only for the number, https links on the right site only.
  */
-import { CONFIG } from '../config.js?v=51';
+import { CONFIG } from '../config.js?v=52';
 
 const HOSTS = {
   facebook: /(^|\.)(facebook\.com|fb\.com|fb\.me)$/i,

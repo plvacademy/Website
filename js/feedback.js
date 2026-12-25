@@ -3,17 +3,17 @@
  * The form (name, Parent/Player, half-star rating, message, mobile) and the list of approved reviews.
  * Success is shown ONLY after the server confirms the row was saved; any failure keeps the form and allows a retry.
  */
-import { initI18n, t, getLang, applyTranslations, onLangChange } from './i18n.js?v=51';
-import { initHeader } from './components/header.js?v=51';
-import { initChatbot } from './components/chatbot.js?v=51';
-import { createSection, el } from './components/contentSection.js?v=51';
-import { setupSiteLinks } from './components/siteLinks.js?v=51';
-import { createRatingInput, formatRating } from './components/stars.js?v=51';
-import { renderReviewCard } from './components/reviewCard.js?v=51';
+import { initI18n, t, getLang, applyTranslations, onLangChange } from './i18n.js?v=52';
+import { initHeader } from './components/header.js?v=52';
+import { initChatbot } from './components/chatbot.js?v=52';
+import { createSection, el } from './components/contentSection.js?v=52';
+import { setupSiteLinks } from './components/siteLinks.js?v=52';
+import { createRatingInput, formatRating } from './components/stars.js?v=52';
+import { renderReviewCard } from './components/reviewCard.js?v=52';
 import {
   submitFeedback, FeedbackError, newRequestId, normalizeName, isValidName, normalizeMobile, parseRating, isLowRating, FEEDBACK_LIMITS,
-} from './services/feedbackService.js?v=51';
-import { definePage } from './components/lifecycle.js?v=51';
+} from './services/feedbackService.js?v=52';
+import { definePage } from './components/lifecycle.js?v=52';
 
 /** Runs once per visit to this page; `signal` is aborted when the visitor leaves it. */
 export default function page(signal) {

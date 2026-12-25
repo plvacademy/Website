@@ -1,5 +1,5 @@
 /** PLV — draws the snow on its own thread: a busy page (opening, loading, rendering) cannot make it stutter. */
-import { createSnow } from './snow-core.js?v=51';
+import { createSnow } from './snow-core.js?v=52';
 
 let snow = null;
 self.onmessage = ({ data }) => {
