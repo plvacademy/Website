@@ -48,7 +48,7 @@ export function createSnow(canvas, makeCanvas) {
 
   function build() {
     const phone = areaW < 700; // phones: smaller, lighter flakes, so the text stays easy to read
-    const count = phone ? Math.max(26, Math.round((areaW * areaH) / 11000)) : Math.min(170, Math.round((areaW * areaH) / 14000));
+    const count = phone ? Math.max(48, Math.round((areaW * areaH) / 5500)) : Math.min(340, Math.round((areaW * areaH) / 7000));
     flakes = Array.from({ length: count }, (_, i) => {
       const r = (k) => mix(i, -k - 2), depth = r(0); // 0 = far (small, slow, faint) … 1 = near
       const isCrystal = depth > 0.6 && r(1) < 0.55;
