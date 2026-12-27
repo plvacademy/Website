@@ -34,6 +34,9 @@
 .fb-field input:focus, .fb-field textarea:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 4px rgba(255, 133, 11, .16); }
 .fb-field.is-invalid input, .fb-field.is-invalid textarea { border-color: #d64545; }
 .fb-hint { margin: .45rem 0 0; font-size: .78rem; color: var(--gray-500); line-height: 1.5; }
+.fb-count { text-align: end; font-variant-numeric: tabular-nums; }
+[dir='rtl'] .fb-count { text-align: start; }
+.fb-count.is-over { color: #c23a3a; font-weight: 700; }
 .fb-err { margin: .45rem 0 0; font-size: .82rem; font-weight: 600; color: #c23a3a; line-height: 1.5; }
 .fb-err[hidden] { display: none; }
 .fb-err--form { background: #fdeeee; border: 1px solid #f3c4c4; border-radius: 12px; padding: .7rem .9rem; margin: 0; }

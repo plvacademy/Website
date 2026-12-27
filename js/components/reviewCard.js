@@ -3,9 +3,9 @@
  * Shows: stars (+ score), date, the quote, and the person (initials avatar, name, Parent/Player badge).
  * All text is set with textContent (via el()), never as HTML.
  */
-import { t, pick, getLang } from '../i18n.js?v=53';
-import { el } from './contentSection.js?v=53';
-import { renderStars, formatRating } from './stars.js?v=53';
+import { t, pick, getLang } from '../i18n.js?v=54';
+import { el } from './contentSection.js?v=54';
+import { renderStars, formatRating } from './stars.js?v=54';
 
 function initials(name) {
   const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
@@ -36,11 +36,11 @@ export function renderReviewCard(item) {
       ]),
       date && el('span', { class: 'feedback-card__date', text: date }),
     ]),
-    el('blockquote', { class: 'feedback-card__quote' }, [el('p', { text: pick(item, 'message') || item.message || '' })]),
+    el('blockquote', { class: 'feedback-card__quote' }, [el('p', { dir: 'auto', text: pick(item, 'message') || item.message || '' })]),
     el('figcaption', { class: 'feedback-card__who' }, [
       el('span', { class: 'feedback-card__avatar', 'aria-hidden': 'true', text: initials(name) }),
       el('span', { class: 'feedback-card__id' }, [
-        el('strong', { class: 'feedback-card__name', text: name }),
+        el('strong', { class: 'feedback-card__name', dir: 'auto', text: name }),
         typeLabel && el('span', { class: 'feedback-card__role', text: typeLabel }),
       ]),
     ]),

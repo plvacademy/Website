@@ -9,12 +9,12 @@
  *   data-i18n-title="key"    -> title
  * Data items may carry Arabic text in "<field>_ar" (e.g. title_ar).
  */
-import { onPageEnd } from './components/lifecycle.js?v=53';
-import { loadTexts, loadMenu, loadLogo, loadContact } from './services/contentService.js?v=53';
-import { applyMenu, applyRememberedMenu } from './services/siteMenu.js?v=53';
-import { applyContact } from './services/contact.js?v=53';
-import { applyLogo } from './services/siteLogo.js?v=53';
-import { CONFIG } from './config.js?v=53';
+import { onPageEnd } from './components/lifecycle.js?v=54';
+import { loadTexts, loadMenu, loadLogo, loadContact } from './services/contentService.js?v=54';
+import { applyMenu, applyRememberedMenu } from './services/siteMenu.js?v=54';
+import { applyContact } from './services/contact.js?v=54';
+import { applyLogo } from './services/siteLogo.js?v=54';
+import { CONFIG } from './config.js?v=54';
 
 const STORAGE_KEY = 'plv-lang';
 const SUPPORTED = ['en', 'ar'];
@@ -172,7 +172,7 @@ const translations = {
     'feedback.form.mobileHintOptional': 'Optional. It is never shown publicly.',
     'feedback.submit': 'Submit Feedback',
     'feedback.submitting': 'Sending…',
-    'feedback.err.name': 'Please enter your name (letters only, at least 2).',
+    'feedback.err.name': 'Please enter your name: at least 2 characters, starting with a letter, no emoji.',
     'feedback.err.type': 'Please choose Parent or Player.',
     'feedback.err.rating': 'Please choose a rating from 1 to 5 stars.',
     'feedback.err.message': 'Please write your feedback (at least 3 characters).',
@@ -528,7 +528,7 @@ const translations = {
     'feedback.form.mobileHintOptional': 'اختياري. لا يظهر للعامة أبدًا.',
     'feedback.submit': 'إرسال الرأي',
     'feedback.submitting': 'جارٍ الإرسال…',
-    'feedback.err.name': 'من فضلك اكتب اسمك (حروف فقط، حرفان على الأقل).',
+    'feedback.err.name': 'من فضلك اكتب اسمك: حرفان على الأقل، ويبدأ بحرف، وبدون إيموجي.',
     'feedback.err.type': 'من فضلك اختر ولي أمر أو لاعب.',
     'feedback.err.rating': 'من فضلك اختر تقييمًا من 1 إلى 5 نجوم.',
     'feedback.err.message': 'من فضلك اكتب رأيك (3 أحرف على الأقل).',

@@ -10,7 +10,7 @@
  * keeps the same requestId for the retry, and the server de-duplicates on it, so a retry can never
  * create a second row for the same attempt.
  */
-import { CONFIG } from '../config.js?v=53';
+import { CONFIG } from '../config.js?v=54';
 
 export class RegistrationError extends Error {
   /** kind: not-configured | network | http | bad-response | rejected */
@@ -35,8 +35,9 @@ export function toAsciiDigits(value) {
   });
 }
 
+/** Also cleans what copy and paste adds: hidden marks, and look-alike apostrophes and dashes. */
 export function normalizeName(value) {
-  return String(value ?? '').replace(/\s+/g, ' ').trim();
+  return String(value ?? '').replace(/\p{Cf}/gu, '').replace(/[‘‛ʼ`´]/g, '’').replace(/[\p{Pd}−]/gu, '-').replace(/\s+/g, ' ').trim();
 }
 
 /** 2–80 chars, letters (any language), spaces, . ' ’ - ; must start with a letter. */
@@ -50,13 +51,16 @@ export function isValidName(value) {
  *    01012345678 · 1012345678 · +201012345678 · 201012345678 · 00201012345678 · with spaces/dashes
  *    -> normalized to 01012345678
  *  - Other international numbers: +<country code><number>, 8–15 digits -> kept as +digits
+ *  - Gulf mobiles written without the + (966 5XXXXXXXX, 971 5XXXXXXXX, 965/968/973/974 XXXXXXXX) -> + added
+ * Hidden marks, any kind of dash, slashes, dots, brackets and spaces are ignored (numbers pasted from contacts have them).
  */
 export function normalizeMobile(value) {
-  let v = toAsciiDigits(value).replace(/[\s\-.()]/g, '');
+  let v = toAsciiDigits(value).replace(/[\s\p{Cf}\p{Pd}−.()/_]/gu, '');
   if (v.startsWith('00')) v = `+${v.slice(2)}`;
   const egypt = v.match(/^(?:\+?20|0)?(1[0125]\d{8})$/);
   if (egypt) return `0${egypt[1]}`;
   if (/^\+[1-9]\d{7,14}$/.test(v)) return v;
+  if (/^(?:9665\d{8}|9715\d{8}|96[58]\d{8}|97[34]\d{8})$/.test(v)) return `+${v}`;
   return null;
 }
 

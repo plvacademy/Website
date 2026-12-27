@@ -3,17 +3,33 @@
  * The form (name, Parent/Player, half-star rating, message, mobile) and the list of approved reviews.
  * Success is shown ONLY after the server confirms the row was saved; any failure keeps the form and allows a retry.
  */
-import { initI18n, t, getLang, applyTranslations, onLangChange } from './i18n.js?v=53';
-import { initHeader } from './components/header.js?v=53';
-import { initChatbot } from './components/chatbot.js?v=53';
-import { createSection, el } from './components/contentSection.js?v=53';
-import { setupSiteLinks } from './components/siteLinks.js?v=53';
-import { createRatingInput, formatRating } from './components/stars.js?v=53';
-import { renderReviewCard } from './components/reviewCard.js?v=53';
+import { initI18n, t, getLang, applyTranslations, onLangChange } from './i18n.js?v=54';
+import { initHeader } from './components/header.js?v=54';
+import { initChatbot } from './components/chatbot.js?v=54';
+import { createSection, el } from './components/contentSection.js?v=54';
+import { setupSiteLinks } from './components/siteLinks.js?v=54';
+import { createRatingInput, formatRating } from './components/stars.js?v=54';
+import { renderReviewCard } from './components/reviewCard.js?v=54';
 import {
-  submitFeedback, FeedbackError, newRequestId, normalizeName, isValidName, normalizeMobile, parseRating, isLowRating, FEEDBACK_LIMITS,
-} from './services/feedbackService.js?v=53';
-import { definePage } from './components/lifecycle.js?v=53';
+  submitFeedback, FeedbackError, newRequestId, normalizeName, isValidName, normalizeMobile, parseRating, isLowRating, isShortMessage, FEEDBACK_LIMITS,
+} from './services/feedbackService.js?v=54';
+import { definePage } from './components/lifecycle.js?v=54';
+
+/* What the visitor typed is kept in this tab only, for 30 minutes, so leaving the page before sending does not lose it. */
+const DRAFT_KEY = 'plv.feedback.draft';
+const DRAFT_MS = 30 * 60 * 1000;
+function readDraft() {
+  try {
+    const d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null');
+    return d && Date.now() - d.at < DRAFT_MS ? d : null;
+  } catch { return null; }
+}
+function writeDraft(d) {
+  try {
+    if (d) sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ ...d, at: Date.now() }));
+    else sessionStorage.removeItem(DRAFT_KEY);
+  } catch { /* private mode: fine */ }
+}
 
 /** Runs once per visit to this page; `signal` is aborted when the visitor leaves it. */
 export default function page(signal) {
@@ -26,12 +42,14 @@ const $ = (id) => document.getElementById(id);
 function initForm() {
   const form = $('fb-form');
   const shownAt = performance.now();
+  let earlierMs = 0; // time already spent on a restored draft
+  const elapsed = () => Math.round(performance.now() - shownAt) + earlierMs;
   let requestId = newRequestId(); // stays the same for a retry of the same submission
   let busy = false;
   let errorKeys = {}; // field -> i18n key, so messages follow the language
 
   const rating = createRatingInput({
-    onChange: () => { clearError('rating'); refreshRating(); refreshMobile(); },
+    onChange: () => { clearError('rating'); refreshRating(); refreshMobile(); saveDraft(); },
   });
   $('fb-rating-mount').appendChild(rating.element);
 
@@ -74,8 +92,30 @@ function initForm() {
     if (low) clearError('mobile'); // the requirement just changed; re-check on submit
   }
 
-  Object.entries(fields).forEach(([f, input]) => input.addEventListener('input', () => clearError(f)));
-  form.querySelectorAll('input[name="fb_type"]').forEach((r) => r.addEventListener('change', () => clearError('type')));
+  const cleanMessage = () => fields.message.value.replace(/\r\n?/g, '\n').trim();
+  /** The text decides its own direction (so "!" and "." stay in place); an empty field follows the page. */
+  function refreshText() {
+    [fields.name, fields.message].forEach((f) => { if (f.value) f.dir = 'auto'; else f.removeAttribute('dir'); });
+    const used = cleanMessage().length;
+    const count = $('fb-message-count');
+    count.textContent = `${used} / ${FEEDBACK_LIMITS.maxMessage}`;
+    count.classList.toggle('is-over', used > FEEDBACK_LIMITS.maxMessage);
+  }
+  function saveDraft() {
+    const d = { name: fields.name.value, message: fields.message.value, mobile: fields.mobile.value, type: typeValue(), rating: rating.getValue() };
+    writeDraft(d.name || d.message || d.mobile || d.type || d.rating ? { ...d, elapsedMs: elapsed() } : null);
+  }
+  function restoreDraft() {
+    const d = readDraft();
+    if (!d) return;
+    ['name', 'message', 'mobile'].forEach((f) => { fields[f].value = String(d[f] || ''); });
+    form.querySelectorAll('input[name="fb_type"]').forEach((r) => { r.checked = r.value === d.type; });
+    if (parseRating(d.rating) !== null) rating.setValue(d.rating);
+    earlierMs = Math.max(0, Number(d.elapsedMs) || 0);
+  }
+
+  Object.entries(fields).forEach(([f, input]) => input.addEventListener('input', () => { clearError(f); refreshText(); saveDraft(); }));
+  form.querySelectorAll('input[name="fb_type"]').forEach((r) => r.addEventListener('change', () => { clearError('type'); saveDraft(); }));
 
   /** Validates and returns the clean data, or null after showing the problems. */
   function validate() {
@@ -89,8 +129,8 @@ function initForm() {
     if (!type) bad('type', 'feedback.err.type', form.querySelector('input[name="fb_type"]'));
     const ratingValue = parseRating(rating.getValue());
     if (ratingValue === null) bad('rating', 'feedback.err.rating', rating.element);
-    const message = fields.message.value.replace(/\r\n?/g, '\n').trim();
-    if (message.length < FEEDBACK_LIMITS.minMessage) bad('message', 'feedback.err.message', fields.message);
+    const message = cleanMessage();
+    if (isShortMessage(message)) bad('message', 'feedback.err.message', fields.message);
     else if (message.length > FEEDBACK_LIMITS.maxMessage) bad('message', 'feedback.err.messageLong', fields.message);
 
     const rawMobile = fields.mobile.value.trim();
@@ -143,6 +183,7 @@ function initForm() {
     clearAll();
     refreshRating();
     refreshMobile();
+    refreshText();
     requestId = newRequestId();
     form.hidden = false;
     $('fb-success').hidden = true;
@@ -160,10 +201,11 @@ function initForm() {
     try {
       const result = await submitFeedback(data, {
         requestId,
-        elapsedMs: Math.round(performance.now() - shownAt),
+        elapsedMs: elapsed(),
         lang: getLang(),
         honeypot: $('fb-trap').value,
       });
+      writeDraft(null);
       showSuccess({ followUp: result.followUp || isLowRating(data.rating) });
     } catch (err) {
       const key = err instanceof FeedbackError && err.kind === 'rejected' ? null : (ERROR_KEY[err?.kind] || 'feedback.err.server');
@@ -183,8 +225,10 @@ function initForm() {
     }
   });
 
+  restoreDraft();
   refreshRating();
   refreshMobile();
+  refreshText();
   return { rerender() { rerenderErrors(); refreshRating(); refreshMobile(); } };
 }
 

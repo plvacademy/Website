@@ -5,9 +5,9 @@
  * Autoplay never runs for prefers-reduced-motion users, pauses while the user
  * hovers / focuses / touches the track, and stops when the section is off-screen.
  */
-import { CONFIG } from '../config.js?v=53';
-import { isRtl, t } from '../i18n.js?v=53';
-import { pageSignal, onPageEnd } from './lifecycle.js?v=53';
+import { CONFIG } from '../config.js?v=54';
+import { isRtl, t } from '../i18n.js?v=54';
+import { pageSignal, onPageEnd } from './lifecycle.js?v=54';
 
 export function createGalleryCarousel(root) {
   const track = root.querySelector('.gallery-track');

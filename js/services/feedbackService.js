@@ -7,12 +7,19 @@
  * The browser checks are only for convenience; the server validates everything again.
  * Request: Content-Type text/plain (a "simple" request, no CORS preflight, which Apps Script cannot answer).
  */
-import { CONFIG } from '../config.js?v=53';
-import { toAsciiDigits, normalizeName, isValidName, normalizeMobile, newRequestId } from './registrationService.js?v=53';
+import { CONFIG } from '../config.js?v=54';
+import { toAsciiDigits, normalizeName, normalizeMobile, newRequestId } from './registrationService.js?v=54';
 
-export { normalizeName, isValidName, normalizeMobile, newRequestId };
+export { normalizeName, normalizeMobile, newRequestId };
+
+/** 2–80 chars, starts with a letter; letters (any language), digits, spaces, . ' ’ - / ( ). No emoji. Same rule as Feedback.gs. */
+export function isValidName(value) {
+  return /^[\p{L}\p{M}][\p{L}\p{M}\p{Nd} .'’()/\-]{1,79}$/u.test(normalizeName(value));
+}
 
 export const FEEDBACK_LIMITS = { minMessage: 3, maxMessage: 1000, lowRating: 3 };
+/** Shorter than 3 characters, unless it is an emoji (one 👍 is a real answer). */
+export const isShortMessage = (message) => message.length < FEEDBACK_LIMITS.minMessage && !/\p{Extended_Pictographic}/u.test(message);
 export const isLowRating = (rating) => Number(rating) > 0 && Number(rating) <= FEEDBACK_LIMITS.lowRating;
 
 /** 1 to 5 in steps of 0.5, or null. */

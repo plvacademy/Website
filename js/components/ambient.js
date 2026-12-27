@@ -2,7 +2,7 @@
  * PLV — ambient background: small balls, rings, diamonds and sparkles fly across the whole page on random curved paths,
  * plus drifting dust. One fixed canvas behind the content. Every path is re-randomised each time, nothing sits in a fixed place.
  */
-import { pageSignal, onPageEnd } from './lifecycle.js?v=53';
+import { pageSignal, onPageEnd } from './lifecycle.js?v=54';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 
